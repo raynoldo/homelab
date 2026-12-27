@@ -92,34 +92,27 @@ Device names and models (if applicable) in this topology:
 5. Desktop PC (Windows)
    
 CONFIGURATIONS
+
 Home Router
+
 You need to figure out the router default gateway to configure the repeaterʼs static
 IP
 1. Connect to the home router 
-7
-Design, Topology and configurations of Ray’s Home Lab
 2. Via CMD use the command: ipconfig /all 
-3. Now we know the client IP address and range and the default gateway. We
-need to configure the repeater before we can assign it an IP address. 
+3. Now we know the client IP address and range and the default gateway. We need to configure the repeater before we can assign it an IP address.
+   
 Wi-Fi Repeater 
+
 The Home router is already up and running, so the first thing to configure is the
 repeater. 
+
 1. Plug the repeater into an outlet
 2. Connect to the repeater
-8
-Design, Topology and configurations of Ray’s Home Lab
 3. Once in the repeater's gateway, select “Next” on repeater mode settings
-4. Select the SSID from the scanned list, I picked the first one but the second one
-is still okay cause the repeater only operates at 2.5 GHz
-9
-Design, Topology and configurations of Ray’s Home Lab
+4. Select the SSID from the scanned list, I picked the first one but the second one is still okay cause the repeater only operates at 2.5 GHz
 5. Once you enter the SSID password, it should be complete
-6. Confirm the IP address of the repeater as well as the client IP addresses range
-via CMD using the command: ipconfig /all 
-10
-Design, Topology and configurations of Ray’s Home Lab
-7. Via cmd use the command: arp -a to figure out the mac-address (physical
-address) of the repeater. It is 00-16-78-60-88-05
+6. Confirm the IP address of the repeater as well as the client IP addresses range via CMD using the command: ipconfig /all
+7. Via cmd use the command: arp -a to figure out the mac-address (physical address) of the repeater. It is 00-16-78-60-88-05
 Continuation of Home Router configuration: 
 1. Enter the default gateway in your web browser
 11
