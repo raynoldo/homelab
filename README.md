@@ -113,19 +113,16 @@ repeater.
 5. Once you enter the SSID password, it should be complete
 6. Confirm the IP address of the repeater as well as the client IP addresses range via CMD using the command: ipconfig /all
 7. Via cmd use the command: arp -a to figure out the mac-address (physical address) of the repeater. It is 00-16-78-60-88-05
+
 Continuation of Home Router configuration: 
+
 1. Enter the default gateway in your web browser
-11
-Design, Topology and configurations of Ray’s Home Lab
 2. Once in the gateway, select Home network and pick the option IP allocation.
-3. Identify the mac address allocate the ip address via ip allocate option. In my
-case, I used the ip address 192.168.1.238 as it was already assigned to the
-device to avoid disconnecting any device
-12
-Design, Topology and configurations of Ray’s Home Lab
-5. After you allocate the IP from the pool available, it should show Fixed
-allocation, and no longer be in the options as seen in the screenshots.
+3. Identify the mac address allocate the ip address via ip allocate option. In my case, I used the ip address 192.168.1.238 as it was already assigned to the device to avoid disconnecting any device
+5. After you allocate the IP from the pool available, it should show Fixed allocation, and no longer be in the options as seen in the screenshots.
+
 Cisco 2611 Router
+
 1. Power on and connect the Router interface e0/0 to the LAN port of the
 repeater. 
 2. Connect a rollover cable and connect the RJ45 end to the console and the
@@ -135,29 +132,17 @@ Open Terminal on your macbook
 List the serial connections by using the command:  ls /dev/*usb* 
 Launch screen using the exact device path returned above starting with
 /dev/tty.usbserial and the common baud rate of 9600 to connect to the
-console: screen /dev/tty.usbserial-<device-id> 9600 
+console: screen /dev/tty.usbserial-<device-id> 9600
+
 WINDOWS OPTION
+
 Download 
-PuTTY via its 
-official website (putty.org) and install it.
-Connect the rollover cable (with USB-to-serial adapter) to the USB port, wait a
-minute for Device Manager to detect it under "Ports (COM & LPT)", and note
-13
-Design, Topology and configurations of Ray’s Home Lab
-the assigned COM port number (e.g., COM4).
-Open PuTTY, select the Serial connection type radio button, and enter the
-serial line (COM4).
-Leave the speed at 9600 baud, click Open, and press Enter once or twice to
-bring up the console prompt.
-4. Skip configuration by saying 
-no 
-. If there is a startup configuration, erase it via
-the following command: 
-write erase 
-(or 
-erase startup-config 
-) followed by 
-reload
+PuTTY via ts  official website (putty.org) and install it.
+Connect the rollover cable (with USB-to-serial adapter) to the USB port, wait a minute for Device Manager to detect it under "Ports (COM & LPT)", and note the assigned COM port number (e.g., COM4).
+Open PuTTY, select the Serial connection type radio button, and enter the serial line (COM4).
+Leave the speed at 9600 baud, click Open, and press Enter once or twice to bring up the console prompt.
+
+5. Skip configuration by saying no. If there is a startup configuration, erase it viathe following command: write erase (or erase startup-config ) followed by reload
 1. Enter enable to enter privileged EXEC mode
 2. Enter privileged EXEC mode using the command: configure terminal (You can
 also use short forms of the command if you become familiar with them)
