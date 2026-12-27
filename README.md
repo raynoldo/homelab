@@ -7,30 +7,38 @@ Created by
 Raynold
 Project
 Rayʼs Home Lab
+
 Before I settled on which devices I wanted to buy, I wanted to design the home
 network first. I wanted something that resembles how enterprises work but that
 was going to be costly. But as it always is, design and budget go hand in hand, so
 I had to go with a design that closely resembles a very small office workspace.
+
 Below is the initial design and how it changed due to various factors. 
+
 Initial Design
 Final Design 1.0
 1
 Design, Topology and configurations of Ray’s Home Lab
 Final Design 2.0
 2
+
 Design, Topology and configurations of Ray’s Home Lab
 Other considerations for final design (2.0):
+
 I had to change the final design due to physical infrastructure constraints i.e.
 Unlike office spaces where there are trunks for cables to run from the network
 rack to offices, my home does not and making those modifications to be able to
 run the cable from the living room to the home lab area is costly and unnecessary.
 Therefore I used a repeater to extend the Wi-Fi coverage and connect the router
 to the WLAN via cable.  
+
 Note: 
 1. End-users will be included in the network topology
 2. I refer to repeater as extender or vice versa but it is being used as an
 extender in this case to avoid roaming
+
 Planning
+
 The next step was figuring out the IP addresses for the following:
 Home Router
 Clientʼs address if connected to Home Router
