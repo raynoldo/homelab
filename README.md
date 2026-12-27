@@ -148,8 +148,7 @@ Leave the speed at 9600 baud, click Open, and press Enter once or twice to bring
 also use short forms of the command if you become familiar with them)
 3. Set password to protect the router: enable secret <password> or enable
 secret <password> (They have to be unique if you opt for both)
-14
-Design, Topology and configurations of Ray’s Home Lab
+
 4. Configure the console to have your commands start on a new line if it is
 interrupted by syslog messages. Enter global configuration mode, then select
 the console, and run the command to make the commands start on a new line.
@@ -157,13 +156,11 @@ The commands are as follow:
 Configure terminal
 Line console <console-number>
 Logging synchronous
-15
-Design, Topology and configurations of Ray’s Home Lab
+
 5. To confirm there is no route on the routing table, return to privileged EXEC
 mode by typing exit and then the command: show ip route
 6. Change your Router name to the one you wish: hostname <Router-Name>
-16
-Design, Topology and configurations of Ray’s Home Lab
+
 7. Confirm there are no interfaces configured using the command: show ip
 interface brief
 8. Enter interface mode using the command interface followed by the interface
@@ -171,54 +168,37 @@ name at the end: interface <interface-name>
 9. To configure the IP, use the command ip address with the IP and subnet mask 
 e.g., ip address 192.168.11.2 255.255.255.0
 10. Turn on the interface using the command: no shutdown
-17
-Design, Topology and configurations of Ray’s Home Lab
+
 11. Exit interface mode: exit
 12. To configure a default route (as not all networks, such as the ones outside the
 edge router, are known to this router), use the command 
-ip route 0.0.0.0 
-0.0.0.0
- followed by the IP address of the default gateway of the repeater: 
-route 0.0.0.0 0.0.0.0 <repeater-gateway-ip> 
-(e.g., 
-ip route 0.0.0.0 0.0.0.0 
-ip 
-192.168.11.1 
-)
-Design, Topology and configurations of Ray’s Home Lab
-18
+ip route 0.0.0.0 0.0.0.0 followed by the IP address of the default gateway of the repeater: route 0.0.0.0 0.0.0.0 <repeater-gateway-ip> (e.g., ip route 0.0.0.0 0.0.0.0 ip 192.168.11.1 )
 13. Save the configurations by copying running-config to startup-config: copy
 running-config startup-config or write memory
-19
-Design, Topology and configurations of Ray’s Home Lab
+
 13. Exit back into privileged EXEC mode and confirm the routes are in the routing
 table: show ip route
 14. Confirm that the interface we configured has the right IP and is up: show ip
 interface brief
-15. Once all are good, we can test connections via the ping command:
-Ping the default gateway to confirm connectivity with the repeater: ping
-<repeater-gateway-ip>
-Ping the edge router: ping <edge-router-ip>
-Ping any DNS server to confirm connectivity with the outside: ping
-8.8.8.8
+15. Once all are good, we can test connections via the ping command: Ping the default gateway to confirm connectivity with the repeater: ping<repeater-gateway-ip>
+Ping the edge router: ping <edge-router-ip> Ping any DNS server to confirm connectivity with the outside: ping 8.8.8.8
 16. Once all these are okay, we can proceed to power on the switch and connect
 port e0/1 to the g0/1 port of the switch.
 17. Let us now configure the internal network on the same console.
 18. Enter global configuration mode and then interface mode with the commands:
 configure terminal then interface <interface-id>
-20
-Design, Topology and configurations of Ray’s Home Lab
+
 19. To configure the IP, use the command ip address with a different subnet from
 your external interface (e0/0) so the networks do not overlap: ip address
 <internal-ip> <subnet-mask> (e.g., ip address 192.168.12.1 255.255.255.0)
 20. Turn on the interface using : no shutdown
 21. Exit interface mode and global configuration mode: end (or type exit twice)
-21
-Design, Topology and configurations of Ray’s Home Lab
 22. Confirm that the interface we configured has the right IP and is up using the
 command: show ip interface brief
 23. Save the configurations by copying running-config to startup-config
+    
 Switch Catalyst 3550 configuration
+
 There is no need to do configurations on the switch, let it operate using the default
 vlan1 and there is no concern for broadcast domains with only one device, which
 is an end user connected to it. However, for good practice and as a precaution we
@@ -226,19 +206,11 @@ will disable all unused ports.
 1. Plug the switch into the power.
 2. Skip configuration by saying no. If there is a startup configuration, erase it via
 the following command: write erase followed by reload
-22
-Design, Topology and configurations of Ray’s Home Lab
 3. Enter user EXEC mode by pressing Enter
 4. Enter privileged EXEC mode: enable
-23
-Design, Topology and configurations of Ray’s Home Lab
 5. Enter global configuration mode via command: configure terminal
 6. Change your Switch name to the one you wish: hostname <Switch-Name>
-7. Switch interfacesʼ status change to up as soon as the cable is connected to
-the port. To confirm they are up, while in privileged EXEC mode, use the
-command: show interface brief
-24
-Design, Topology and configurations of Ray’s Home Lab
+7. Switch interfacesʼ status change to up as soon as the cable is connected to the port. To confirm they are up, while in privileged EXEC mode, use the command: show interface brief
 8. You can also set a password via commands: enable secret <password> or 
 enable secret <password> (They have to be unique if you opt for both)
 9. Enter interface mode using the command: Interface <interface-id>
@@ -249,33 +221,22 @@ and select the unused ports e.g., : interface range g0/2-10
 show ip interface brief
 13. Save the configurations by copying running-config to startup-config: write
 memory or itʼs short form wr
-25
-Design, Topology and configurations of Ray’s Home Lab
+
 IP configuration on PC (Windows)
+
 1. Enter control panel then network and internet then network connections
-26
-Design, Topology and configurations of Ray’s Home Lab
 2. Select the network adapter you plan to use to access the internet and click on
 properties and Select IPV4
-27
-Design, Topology and configurations of Ray’s Home Lab
 5. Then change the assign IP to static (Use the following IP address)
 6. Enter the static IP as well as netmask and the DNS Server you decided on for
 the internal network and click on okay
-28
-Design, Topology and configurations of Ray’s Home Lab
 7. You should notice something on your internet connection.
 8. It fails to connect to the internet, even if you check a webpage via web
 browser
-29
-Design, Topology and configurations of Ray’s Home Lab
 8. Test out connectivity by first pinging the router. It responds, right?
 1. Now letʼs ping the DNS server. It does not respond. 
 2. We need to recall we are using the repeater to route packets from the internal
-network to the main network and then outside but a repeater does not have a
-30
-Design, Topology and configurations of Ray’s Home Lab
-routing table
+network to the main network and then outside but a repeater does not have a routing table
 3. To solve this, we have two options:
 Subdivide the network used by the repeater into subnets i.e. 192.168.11.0 /24.
 Two subnets is enough cause we have one point to point connection and one
@@ -298,8 +259,6 @@ Use the command: ip nat outside.
 the command: ip nat inside.
 7. Exit interface configuration mode to return to global configuration mode using:
 exit.
-31
-Design, Topology and configurations of Ray’s Home Lab
 8. Map the inside local address to an inside global address using the command: 
 ip nat inside source static <inside-local-ip> <inside-global-ip>.
 Note: You must be careful when assigning ip nat inside and ip nat outside to the
