@@ -73,24 +73,24 @@ DHCP and while that is okay, it will be a problem if the IP address changes in
 between the packets being sent out via the edge router and the packets will be
 dropped. There are ways to go about making sure the IP stays the same:
 5
+
 Design, Topology and configurations of Ray’s Home Lab
 1. Changing the lease time on the gateway
 2. Setting a fixed IP for the Extender
+   
 I decided to use option 2 as the first one means keeping track of the time the IP
 was assigned everytime. I used the IP address that was assigned at the time to
 avoid booting other clients from the network (192.168.1.238 /24). 
 Network topology
 Here is the network topology: 
+
 Device names and models (if applicable) in this topology:
-1. AT&T router BGW320-505 
-6
-Design, Topology and configurations of Ray’s Home Lab
-2. Wi-Fi Repeater  (
-https://www.amazon.com/Extender-Extenders-Wireless
-Amplifier-Compatible/dp/B0CKGTP16M/ref=sr_1_5?sr=8-5 )
+1. AT&T router BGW320-505
+2. Wi-Fi Repeater  (https://www.amazon.com/Extender-Extenders-Wireless Amplifier-Compatible/dp/B0CKGTP16M/ref=sr_1_5?sr=8-5 )
 3. Cisco 2611 router
 4. Cisco 3550 router
 5. Desktop PC (Windows)
+   
 CONFIGURATIONS
 Home Router
 You need to figure out the router default gateway to configure the repeaterʼs static
